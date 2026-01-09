@@ -150,7 +150,7 @@
     </div>
 
     <script>
-const injectedDashboardData = {"metadata": {"source_id": "alibaba-cna@list.alibaba-inc.com", "source_name": "Alibaba, Inc.", "run_started_at": "2025-12-23T22:23:17.269594+00:00", "last_updated": "2025-12-23T22:55:08.151435+00:00", "total_cves_processed": 1, "total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "placeholderData", "count": 1}], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2021-33800", "platform_entries": [{"platform_entry_id": "CVE-2021-33800_entry_0", "table_index": 0, "source_id": "alibaba-cna@list.alibaba-inc.com", "source_name": "Alibaba, Inc.", "vendor": "n/a", "product": "Druid", "total_concerns": 1, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 1, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 0, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "placeholderData", "concerns": [{"field": "vendor", "sourceValue": "n/a", "detectedPattern": {"detectedValue": "n/a"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "placeholderData", "count": 1}], "processing_timestamp": "2025-12-23T22:41:35.260482+00:00"}}]};
+const injectedDashboardData = {"metadata": {"source_id": "alibaba-cna@list.alibaba-inc.com", "source_name": "Alibaba, Inc.", "run_started_at": "2026-01-09T17:00:39.981367+00:00", "last_updated": "2026-01-09T17:36:46.431387+00:00", "total_cves_processed": 1, "total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "placeholderData", "count": 1}], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2021-33800", "platform_entries": [{"platform_entry_id": "CVE-2021-33800_entry_0", "table_index": 0, "source_id": "alibaba-cna@list.alibaba-inc.com", "source_name": "Alibaba, Inc.", "vendor": "n/a", "product": "Druid", "total_concerns": 1, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 1, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 0, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "placeholderData", "concerns": [{"field": "vendor", "sourceValue": "n/a", "detectedPattern": {"detectedValue": "n/a"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "placeholderData", "count": 1}], "processing_timestamp": "2026-01-09T17:21:26.478122+00:00"}}]};
 </script>
     
     <script>
@@ -1196,7 +1196,7 @@ const injectedDashboardData = {"metadata": {"source_id": "alibaba-cna@list.aliba
             
             if (isArrayField) {
                 problemText = `<code>${concern.field}</code> contains placeholder data which prevents platform identification.`;
-                resolutionText = `Replace placeholder data with an appropriate <code>${concern.field}</code> value or leave platforms array empty.`;
+                resolutionText = `Replace placeholder data with an appropriate <code>${concern.field}</code> value.`;
             }
             
             // Handle different detectedPattern formats
@@ -2021,14 +2021,18 @@ const injectedDashboardData = {"metadata": {"source_id": "alibaba-cna@list.aliba
                                             }
                                         });
 
+                                        const nvdUrl = `https://nvd.nist.gov/vuln/detail/${cveId}`;
+                                        const cveOrgUrl = `https://www.cve.org/CVERecord?id=${cveId}`;
+                                        
                                         return `
                                             <div class="cve-card" id="${cardId}">
                                                 <div class="cve-card-left-content">
                                                     <div class="cve-card-header">
-                                                        <a href="${githubUrl}" target="_blank" class="cve-id-link">
-                                                            <span class="cve-id">${cveId}</span>
-                                                        </a>
-                                                        <span class="cve-entries-count">${cveEntries.length} entries</span>
+                                                        <span class="cve-id">${cveId}</span>
+                                                        <div class="cve-external-links">
+                                                            <a href="${nvdUrl}" target="_blank" class="cve-external-link" title="View on NVD">NVD</a>
+                                                            <a href="${cveOrgUrl}" target="_blank" class="cve-external-link" title="View on CVE.org">CVE.org</a>
+                                                        </div>
                                                     </div>
                                                     <div class="cve-card-content" onclick="toggleCveDetails('${cardId}')">
                                                         <div class="cve-card-main-content">

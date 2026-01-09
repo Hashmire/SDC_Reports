@@ -150,7 +150,7 @@
     </div>
 
     <script>
-const injectedDashboardData = {"metadata": {"source_id": "disclosures@halborn.com", "source_name": "Halborn", "run_started_at": "2025-12-23T22:23:17.269594+00:00", "last_updated": "2025-12-23T22:55:08.151435+00:00", "total_cves_processed": 3, "total_platform_entries": 3, "entries_with_concerns": 0, "concern_type_counts": [], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2023-30769", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2025-12-23T22:46:14.458186+00:00"}}, {"cve_id": "CVE-2023-33241", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2025-12-23T22:46:24.835641+00:00"}}, {"cve_id": "CVE-2023-33242", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2025-12-23T22:46:24.841395+00:00"}}]};
+const injectedDashboardData = {"metadata": {"source_id": "disclosures@halborn.com", "source_name": "Halborn", "run_started_at": "2026-01-09T17:00:39.981367+00:00", "last_updated": "2026-01-09T17:36:46.431387+00:00", "total_cves_processed": 3, "total_platform_entries": 3, "entries_with_concerns": 0, "concern_type_counts": [], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2023-30769", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:26:44.739882+00:00"}}, {"cve_id": "CVE-2023-33241", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:26:56.967456+00:00"}}, {"cve_id": "CVE-2023-33242", "platform_entries": [], "clean_platform_entries": [{"sourceID": "disclosures@halborn.com", "source_name": "Halborn", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:26:56.976424+00:00"}}]};
 </script>
     
     <script>
@@ -1196,7 +1196,7 @@ const injectedDashboardData = {"metadata": {"source_id": "disclosures@halborn.co
             
             if (isArrayField) {
                 problemText = `<code>${concern.field}</code> contains placeholder data which prevents platform identification.`;
-                resolutionText = `Replace placeholder data with an appropriate <code>${concern.field}</code> value or leave platforms array empty.`;
+                resolutionText = `Replace placeholder data with an appropriate <code>${concern.field}</code> value.`;
             }
             
             // Handle different detectedPattern formats
@@ -2021,14 +2021,18 @@ const injectedDashboardData = {"metadata": {"source_id": "disclosures@halborn.co
                                             }
                                         });
 
+                                        const nvdUrl = `https://nvd.nist.gov/vuln/detail/${cveId}`;
+                                        const cveOrgUrl = `https://www.cve.org/CVERecord?id=${cveId}`;
+                                        
                                         return `
                                             <div class="cve-card" id="${cardId}">
                                                 <div class="cve-card-left-content">
                                                     <div class="cve-card-header">
-                                                        <a href="${githubUrl}" target="_blank" class="cve-id-link">
-                                                            <span class="cve-id">${cveId}</span>
-                                                        </a>
-                                                        <span class="cve-entries-count">${cveEntries.length} entries</span>
+                                                        <span class="cve-id">${cveId}</span>
+                                                        <div class="cve-external-links">
+                                                            <a href="${nvdUrl}" target="_blank" class="cve-external-link" title="View on NVD">NVD</a>
+                                                            <a href="${cveOrgUrl}" target="_blank" class="cve-external-link" title="View on CVE.org">CVE.org</a>
+                                                        </div>
                                                     </div>
                                                     <div class="cve-card-content" onclick="toggleCveDetails('${cardId}')">
                                                         <div class="cve-card-main-content">
