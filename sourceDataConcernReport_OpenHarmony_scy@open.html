@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hashmire/Analysis_Tools 0.3.0 - Source Data Concern Dashboard</title>
+    <title>Hashmire/Analysis_Tools 0.4.0 - Source Data Concern Dashboard</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
     
     <!-- Bootstrap CSS -->
@@ -22,7 +22,7 @@
             <h1 class="dashboard-title">Source Data Concern Dashboard</h1>
             <p id="ph_subtitle_01">
                 CVE List Data Contribution Review for CPE Automation <br />
-                Hashmire/Analysis_Tools 0.3.0
+                Hashmire/Analysis_Tools 0.4.0
             </p>
         </div>
 
@@ -108,11 +108,10 @@
         <div class="dashboard-content">
             <!-- Overview Statistics Section -->
             <div id="stats-section-container" class="section" style="margin-top: 0;">
-                <details id="overview-stats-details">
+                <details id="overview-stats-details" open>
                     <summary class="section-header">
                         <div>
                             <h2 id="os_title_01" class="section-title">Overview Statistics</h2>
-                            <p id="os_subtitle_01" class="section-subtitle">Comprehensive metrics for source data quality assessment</p>
                         </div>
                         <span class="expand-arrow">▼</span>
                     </summary>
@@ -127,19 +126,27 @@
             <!-- Source Analysis Section -->
             <div id="analysis-section" class="section">
                 <div id="sa_header_01" class="section-header">
-                    <h2 id="sa_sourceName_01" class="section-title">Source Analysis</h2>
-                    <p id="sa_subtitle_01" class="section-subtitle">Detailed source data concerns organized by source with comprehensive CVE analysis and hierarchical concern type breakdown</p>
+                    <h2 id="sa_sourceName_01" class="section-title">Loading...</h2>
                 </div>
                 <div id="sa_content_01" class="section-content">
-                    <div class="search-container">
-                        <div class="search-wrapper">
-                            <input type="text" id="source-search" class="search-input" placeholder="Search sources, detection groups, sub-types, or CVE IDs...">
-                            <div class="search-icon">🔍</div>
+                    <div class="sdc-filter-area" id="sdcFilterArea">
+                        <div class="filter-container" id="sdcKeywordFilter">
+                            <label for="source-search" class="font-500 color-333">Keyword Filter:</label>
+                            <input type="text" id="source-search" class="form-input flex-1 mr-8 ml-8" placeholder="Search concern types, sub-types, or CVE IDs..." />
+                            <button id="sdc-search-button" class="filter-pill">Search</button>
+                            <button id="sdc-clear-filter" class="filter-pill ml-4">Reset Filters</button>
+                        </div>
+                        <div class="filter-pill-row" id="sdcYearFilter" style="display: none;">
+                            <label class="font-500 color-333">CVE Year:</label>
+                            <div id="sdcYearPillsContainer" class="filter-pills-container"></div>
+                        </div>
+                        <div class="filter-pill-row" id="sdcDetectionGroupFilter" style="display: none;">
+                            <label class="font-500 color-333">Detection Groups:</label>
+                            <div id="sdcDetectionGroupPillsContainer" class="filter-pills-container"></div>
                         </div>
                         <div class="search-results-summary" id="search-results-summary" style="display: none;">
-                            Showing <span id="visible-sources">0</span> of <span id="total-sources">0</span> sources
+                            Showing <span id="visible-sources">0</span> of <span id="total-sources">0</span> CVE entries
                         </div>
-                        <div class="search-loading" id="search-loading">Searching large dataset</div>
                     </div>
                     <div id="sources-list">
                         <div class="loading">No data loaded</div>
@@ -150,12 +157,11 @@
     </div>
 
     <script>
-const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "run_started_at": "2026-01-09T17:00:39.981367+00:00", "last_updated": "2026-01-09T17:36:46.431387+00:00", "total_cves_processed": 160, "total_platform_entries": 160, "entries_with_concerns": 7, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 18}], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2022-36423", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:22.005092+00:00"}}, {"cve_id": "CVE-2022-38064", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:29.132965+00:00"}}, {"cve_id": "CVE-2022-38081", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:29.230894+00:00"}}, {"cve_id": "CVE-2022-38700", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:32.151594+00:00"}}, {"cve_id": "CVE-2022-38701", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:32.156625+00:00"}}, {"cve_id": "CVE-2022-41686", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:50.915713+00:00"}}, {"cve_id": "CVE-2022-41802", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:51.546789+00:00"}}, {"cve_id": "CVE-2022-42463", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:54.970469+00:00"}}, {"cve_id": "CVE-2022-42464", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:54.975394+00:00"}}, {"cve_id": "CVE-2022-42488", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:55.098621+00:00"}}, {"cve_id": "CVE-2022-43449", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:58.987373+00:00"}}, {"cve_id": "CVE-2022-43451", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:58.997725+00:00"}}, {"cve_id": "CVE-2022-43495", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:24:59.245891+00:00"}}, {"cve_id": "CVE-2022-43662", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:25:00.244532+00:00"}}, {"cve_id": "CVE-2022-44455", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:25:03.137791+00:00"}}, {"cve_id": "CVE-2022-45118", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:25:05.433856+00:00"}}, {"cve_id": "CVE-2022-45126", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:25:05.457373+00:00"}}, {"cve_id": "CVE-2022-45877", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:25:08.583495+00:00"}}, {"cve_id": "CVE-2023-0035", "platform_entries": [{"platform_entry_id": "CVE-2023-0035_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-01-09T17:25:35.203984+00:00"}}, {"cve_id": "CVE-2023-0036", "platform_entries": [{"platform_entry_id": "CVE-2023-0036_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-01-09T17:25:35.209156+00:00"}}, {"cve_id": "CVE-2023-0083", "platform_entries": [{"platform_entry_id": "CVE-2023-0083_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 4, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 4, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.7", "detectedPattern": {"base": "3", "granularity": "3"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 4}], "processing_timestamp": "2026-01-09T17:25:35.466877+00:00"}}, {"cve_id": "CVE-2023-22301", "platform_entries": [{"platform_entry_id": "CVE-2023-22301_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-01-09T17:25:58.325611+00:00"}}, {"cve_id": "CVE-2023-22436", "platform_entries": [{"platform_entry_id": "CVE-2023-22436_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-01-09T17:25:59.172913+00:00"}}, {"cve_id": "CVE-2023-24465", "platform_entries": [{"platform_entry_id": "CVE-2023-24465_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 4, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 4, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.7", "detectedPattern": {"base": "3", "granularity": "3"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.4", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 4}], "processing_timestamp": "2026-01-09T17:26:08.325363+00:00"}}, {"cve_id": "CVE-2023-25176", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:26:12.110459+00:00"}}, {"cve_id": "CVE-2023-25947", "platform_entries": [{"platform_entry_id": "CVE-2023-25947_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.4", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-01-09T17:26:15.860166+00:00"}}, {"cve_id": "CVE-2023-3116", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:28.462296+00:00"}}, {"cve_id": "CVE-2023-42774", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:46.600263+00:00"}}, {"cve_id": "CVE-2023-43612", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:50.123790+00:00"}}, {"cve_id": "CVE-2023-43756", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:50.838657+00:00"}}, {"cve_id": "CVE-2023-45734", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:57.950219+00:00"}}, {"cve_id": "CVE-2023-46100", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:27:59.547831+00:00"}}, {"cve_id": "CVE-2023-46705", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:02.580816+00:00"}}, {"cve_id": "CVE-2023-46708", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:02.594913+00:00"}}, {"cve_id": "CVE-2023-47216", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:04.989088+00:00"}}, {"cve_id": "CVE-2023-47217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:04.994309+00:00"}}, {"cve_id": "CVE-2023-47857", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:07.719002+00:00"}}, {"cve_id": "CVE-2023-48360", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:09.447153+00:00"}}, {"cve_id": "CVE-2023-49118", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:13.292002+00:00"}}, {"cve_id": "CVE-2023-49135", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:13.401758+00:00"}}, {"cve_id": "CVE-2023-49142", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:13.421215+00:00"}}, {"cve_id": "CVE-2023-49602", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:15.340615+00:00"}}, {"cve_id": "CVE-2023-4753", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:21.164906+00:00"}}, {"cve_id": "CVE-2023-6045", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:47.933176+00:00"}}, {"cve_id": "CVE-2024-0285", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:28:56.653879+00:00"}}, {"cve_id": "CVE-2024-10074", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:01.175330+00:00"}}, {"cve_id": "CVE-2024-12082", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:12.972520+00:00"}}, {"cve_id": "CVE-2024-21816", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.790330+00:00"}}, {"cve_id": "CVE-2024-21826", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.833656+00:00"}}, {"cve_id": "CVE-2024-21834", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.881261+00:00"}}, {"cve_id": "CVE-2024-21845", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.934302+00:00"}}, {"cve_id": "CVE-2024-21851", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.963321+00:00"}}, {"cve_id": "CVE-2024-21860", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:38.999921+00:00"}}, {"cve_id": "CVE-2024-21863", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:39.018932+00:00"}}, {"cve_id": "CVE-2024-22092", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:39.960586+00:00"}}, {"cve_id": "CVE-2024-22098", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:39.990004+00:00"}}, {"cve_id": "CVE-2024-22177", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:40.343939+00:00"}}, {"cve_id": "CVE-2024-22180", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:40.360984+00:00"}}, {"cve_id": "CVE-2024-23808", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:47.208138+00:00"}}, {"cve_id": "CVE-2024-24581", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:29:49.839728+00:00"}}, {"cve_id": "CVE-2024-27217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:01.528862+00:00"}}, {"cve_id": "CVE-2024-28044", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:05.243372+00:00"}}, {"cve_id": "CVE-2024-28226", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:06.201090+00:00"}}, {"cve_id": "CVE-2024-28951", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:08.645413+00:00"}}, {"cve_id": "CVE-2024-29074", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:09.342782+00:00"}}, {"cve_id": "CVE-2024-29086", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:09.413070+00:00"}}, {"cve_id": "CVE-2024-31071", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:22.898037+00:00"}}, {"cve_id": "CVE-2024-31078", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:22.930354+00:00"}}, {"cve_id": "CVE-2024-36243", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:45.182900+00:00"}}, {"cve_id": "CVE-2024-36260", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:45.295139+00:00"}}, {"cve_id": "CVE-2024-36278", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:45.398916+00:00"}}, {"cve_id": "CVE-2024-37030", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:49.220374+00:00"}}, {"cve_id": "CVE-2024-37077", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:49.453180+00:00"}}, {"cve_id": "CVE-2024-37185", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:50.072165+00:00"}}, {"cve_id": "CVE-2024-38382", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:55.973877+00:00"}}, {"cve_id": "CVE-2024-38386", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:30:55.996947+00:00"}}, {"cve_id": "CVE-2024-39612", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:01.685365+00:00"}}, {"cve_id": "CVE-2024-39775", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:02.628548+00:00"}}, {"cve_id": "CVE-2024-39806", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:02.849289+00:00"}}, {"cve_id": "CVE-2024-39816", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:02.897259+00:00"}}, {"cve_id": "CVE-2024-39831", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:02.971969+00:00"}}, {"cve_id": "CVE-2024-3757", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:08.029342+00:00"}}, {"cve_id": "CVE-2024-3758", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:08.034411+00:00"}}, {"cve_id": "CVE-2024-3759", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:08.039649+00:00"}}, {"cve_id": "CVE-2024-41157", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:13.721054+00:00"}}, {"cve_id": "CVE-2024-41160", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:13.734271+00:00"}}, {"cve_id": "CVE-2024-43696", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:25.009949+00:00"}}, {"cve_id": "CVE-2024-43697", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:25.014884+00:00"}}, {"cve_id": "CVE-2024-45070", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:30.488858+00:00"}}, {"cve_id": "CVE-2024-45382", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:32.149790+00:00"}}, {"cve_id": "CVE-2024-47137", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:38.884593+00:00"}}, {"cve_id": "CVE-2024-47398", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:40.005010+00:00"}}, {"cve_id": "CVE-2024-47402", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:40.015088+00:00"}}, {"cve_id": "CVE-2024-47404", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:40.020054+00:00"}}, {"cve_id": "CVE-2024-47797", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:31:42.091364+00:00"}}, {"cve_id": "CVE-2024-54030", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:12.390745+00:00"}}, {"cve_id": "CVE-2024-9978", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:53.933478+00:00"}}, {"cve_id": "CVE-2025-0302", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:55.481315+00:00"}}, {"cve_id": "CVE-2025-0303", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:55.486273+00:00"}}, {"cve_id": "CVE-2025-0304", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:55.491311+00:00"}}, {"cve_id": "CVE-2025-0587", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:32:56.822458+00:00"}}, {"cve_id": "CVE-2025-20011", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.089013+00:00"}}, {"cve_id": "CVE-2025-20021", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.144223+00:00"}}, {"cve_id": "CVE-2025-20024", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.164319+00:00"}}, {"cve_id": "CVE-2025-20042", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.250805+00:00"}}, {"cve_id": "CVE-2025-20063", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.393170+00:00"}}, {"cve_id": "CVE-2025-20081", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.458966+00:00"}}, {"cve_id": "CVE-2025-20091", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.513844+00:00"}}, {"cve_id": "CVE-2025-20102", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:29.574424+00:00"}}, {"cve_id": "CVE-2025-20626", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:31.716757+00:00"}}, {"cve_id": "CVE-2025-21082", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:33.629180+00:00"}}, {"cve_id": "CVE-2025-21084", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:33.639137+00:00"}}, {"cve_id": "CVE-2025-21089", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:33.668761+00:00"}}, {"cve_id": "CVE-2025-21097", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:33.723498+00:00"}}, {"cve_id": "CVE-2025-21098", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:33.728664+00:00"}}, {"cve_id": "CVE-2025-22443", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:41.355056+00:00"}}, {"cve_id": "CVE-2025-22452", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:41.398932+00:00"}}, {"cve_id": "CVE-2025-22835", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.288119+00:00"}}, {"cve_id": "CVE-2025-22837", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.298422+00:00"}}, {"cve_id": "CVE-2025-22841", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.321325+00:00"}}, {"cve_id": "CVE-2025-22842", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.326231+00:00"}}, {"cve_id": "CVE-2025-22847", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.351751+00:00"}}, {"cve_id": "CVE-2025-22851", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.364219+00:00"}}, {"cve_id": "CVE-2025-22886", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.480395+00:00"}}, {"cve_id": "CVE-2025-22897", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:43.551064+00:00"}}, {"cve_id": "CVE-2025-23234", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:45.109789+00:00"}}, {"cve_id": "CVE-2025-23235", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:45.114912+00:00"}}, {"cve_id": "CVE-2025-23240", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:45.140804+00:00"}}, {"cve_id": "CVE-2025-23409", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:46.234293+00:00"}}, {"cve_id": "CVE-2025-23414", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:46.265139+00:00"}}, {"cve_id": "CVE-2025-23418", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:46.290141+00:00"}}, {"cve_id": "CVE-2025-23420", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:46.302572+00:00"}}, {"cve_id": "CVE-2025-24298", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:51.211093+00:00"}}, {"cve_id": "CVE-2025-24301", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:51.223863+00:00"}}, {"cve_id": "CVE-2025-24304", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:51.241969+00:00"}}, {"cve_id": "CVE-2025-24309", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:51.275129+00:00"}}, {"cve_id": "CVE-2025-24493", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:52.304726+00:00"}}, {"cve_id": "CVE-2025-24844", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:54.085045+00:00"}}, {"cve_id": "CVE-2025-24925", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:54.525729+00:00"}}, {"cve_id": "CVE-2025-25052", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:55.135353+00:00"}}, {"cve_id": "CVE-2025-25057", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:55.168379+00:00"}}, {"cve_id": "CVE-2025-25212", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:55.977724+00:00"}}, {"cve_id": "CVE-2025-25217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:56.005290+00:00"}}, {"cve_id": "CVE-2025-25218", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:56.010430+00:00"}}, {"cve_id": "CVE-2025-25278", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:33:56.285581+00:00"}}, {"cve_id": "CVE-2025-26690", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:00.710736+00:00"}}, {"cve_id": "CVE-2025-26691", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:00.715839+00:00"}}, {"cve_id": "CVE-2025-26693", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:00.729028+00:00"}}, {"cve_id": "CVE-2025-27128", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:02.739699+00:00"}}, {"cve_id": "CVE-2025-27131", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:02.758205+00:00"}}, {"cve_id": "CVE-2025-27132", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:02.763340+00:00"}}, {"cve_id": "CVE-2025-27241", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:03.434898+00:00"}}, {"cve_id": "CVE-2025-27242", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:03.439895+00:00"}}, {"cve_id": "CVE-2025-27247", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:03.459721+00:00"}}, {"cve_id": "CVE-2025-27248", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:03.465092+00:00"}}, {"cve_id": "CVE-2025-27534", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:04.930794+00:00"}}, {"cve_id": "CVE-2025-27536", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:04.935975+00:00"}}, {"cve_id": "CVE-2025-27562", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:05.021808+00:00"}}, {"cve_id": "CVE-2025-27563", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:05.027209+00:00"}}, {"cve_id": "CVE-2025-27577", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-01-09T17:34:05.086339+00:00"}}]};
+const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "run_started_at": "2026-04-16T14:47:07.858823+00:00", "last_updated": "2026-04-16T14:48:12.748176+00:00", "total_cves_processed": 167, "total_platform_entries": 167, "entries_with_concerns": 7, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 18}], "report_scope": "Platform Entry Notifications - Source Data Concerns Only", "status": "completed"}, "cve_data": [{"cve_id": "CVE-2022-36423", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:45.687578+00:00"}}, {"cve_id": "CVE-2022-38064", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:45.875626+00:00"}}, {"cve_id": "CVE-2022-38081", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:45.877626+00:00"}}, {"cve_id": "CVE-2022-38700", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:45.950138+00:00"}}, {"cve_id": "CVE-2022-38701", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:45.950138+00:00"}}, {"cve_id": "CVE-2022-41686", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.460891+00:00"}}, {"cve_id": "CVE-2022-41802", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.475907+00:00"}}, {"cve_id": "CVE-2022-42463", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.550013+00:00"}}, {"cve_id": "CVE-2022-42464", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.550013+00:00"}}, {"cve_id": "CVE-2022-42488", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.553013+00:00"}}, {"cve_id": "CVE-2022-43449", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.649529+00:00"}}, {"cve_id": "CVE-2022-43451", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.649529+00:00"}}, {"cve_id": "CVE-2022-43495", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.656521+00:00"}}, {"cve_id": "CVE-2022-43662", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.687044+00:00"}}, {"cve_id": "CVE-2022-44455", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.756040+00:00"}}, {"cve_id": "CVE-2022-45118", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.821160+00:00"}}, {"cve_id": "CVE-2022-45126", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.821160+00:00"}}, {"cve_id": "CVE-2022-45877", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:46.893709+00:00"}}, {"cve_id": "CVE-2023-0035", "platform_entries": [{"platform_entry_id": "CVE-2023-0035_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-04-16T14:47:47.758412+00:00"}}, {"cve_id": "CVE-2023-0036", "platform_entries": [{"platform_entry_id": "CVE-2023-0036_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-04-16T14:47:47.758412+00:00"}}, {"cve_id": "CVE-2023-0083", "platform_entries": [{"platform_entry_id": "CVE-2023-0083_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 4, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 4, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.7", "detectedPattern": {"base": "3", "granularity": "3"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 4}], "processing_timestamp": "2026-04-16T14:47:47.764412+00:00"}}, {"cve_id": "CVE-2023-22301", "platform_entries": [{"platform_entry_id": "CVE-2023-22301_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-04-16T14:47:48.504858+00:00"}}, {"cve_id": "CVE-2023-22436", "platform_entries": [{"platform_entry_id": "CVE-2023-22436_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.5", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-04-16T14:47:48.537860+00:00"}}, {"cve_id": "CVE-2023-24465", "platform_entries": [{"platform_entry_id": "CVE-2023-24465_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 4, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 4, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.0", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.0.7", "detectedPattern": {"base": "3", "granularity": "3"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.4", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 4}], "processing_timestamp": "2026-04-16T14:47:48.769225+00:00"}}, {"cve_id": "CVE-2023-25176", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:48.885629+00:00"}}, {"cve_id": "CVE-2023-25947", "platform_entries": [{"platform_entry_id": "CVE-2023-25947_entry_0", "table_index": 0, "source_id": "scy@openharmony.io", "source_name": "OpenHarmony", "vendor": "OpenHarmony", "product": "OpenHarmony", "total_concerns": 2, "concern_types": ["placeholderData", "textComparators", "mathematicalComparators", "versionGranularity", "whitespaceIssues", "invalidCharacters", "overlappingRanges", "allVersionsPatterns", "bloatTextDetection"], "concern_breakdown": {"placeholderData": 0, "textComparators": 0, "mathematicalComparators": 0, "versionGranularity": 2, "whitespaceIssues": 0, "invalidCharacters": 0, "overlappingRanges": 0, "allVersionsPatterns": 0, "bloatTextDetection": 0}, "concerns_detail": [{"concern_type": "versionGranularity", "concerns": [{"field": "version", "sourceValue": "3.1", "detectedPattern": {"base": "3", "granularity": "2"}}, {"field": "lessThanOrEqual", "sourceValue": "3.1.4", "detectedPattern": {"base": "3", "granularity": "3"}}]}]}], "clean_platform_entries": [], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 1, "concern_type_counts": [{"concern_type": "versionGranularity", "count": 2}], "processing_timestamp": "2026-04-16T14:47:48.975634+00:00"}}, {"cve_id": "CVE-2023-3116", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:52.310949+00:00"}}, {"cve_id": "CVE-2023-42774", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:52.778961+00:00"}}, {"cve_id": "CVE-2023-43612", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:52.946601+00:00"}}, {"cve_id": "CVE-2023-43756", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:52.964602+00:00"}}, {"cve_id": "CVE-2023-45734", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.142638+00:00"}}, {"cve_id": "CVE-2023-46100", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.177643+00:00"}}, {"cve_id": "CVE-2023-46705", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.253157+00:00"}}, {"cve_id": "CVE-2023-46708", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.253157+00:00"}}, {"cve_id": "CVE-2023-47216", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.308852+00:00"}}, {"cve_id": "CVE-2023-47217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.309851+00:00"}}, {"cve_id": "CVE-2023-47857", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.375988+00:00"}}, {"cve_id": "CVE-2023-48360", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.426635+00:00"}}, {"cve_id": "CVE-2023-49118", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.511372+00:00"}}, {"cve_id": "CVE-2023-49135", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.514332+00:00"}}, {"cve_id": "CVE-2023-49142", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.515316+00:00"}}, {"cve_id": "CVE-2023-49602", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.558318+00:00"}}, {"cve_id": "CVE-2023-4753", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:53.732574+00:00"}}, {"cve_id": "CVE-2023-6045", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:54.515848+00:00"}}, {"cve_id": "CVE-2024-0285", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:54.769966+00:00"}}, {"cve_id": "CVE-2024-10074", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:54.894055+00:00"}}, {"cve_id": "CVE-2024-12082", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:55.182485+00:00"}}, {"cve_id": "CVE-2024-21816", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.135110+00:00"}}, {"cve_id": "CVE-2024-21826", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.136110+00:00"}}, {"cve_id": "CVE-2024-21834", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.138110+00:00"}}, {"cve_id": "CVE-2024-21845", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.139110+00:00"}}, {"cve_id": "CVE-2024-21851", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.140110+00:00"}}, {"cve_id": "CVE-2024-21860", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.141110+00:00"}}, {"cve_id": "CVE-2024-21863", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.142110+00:00"}}, {"cve_id": "CVE-2024-22092", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.182121+00:00"}}, {"cve_id": "CVE-2024-22098", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.183122+00:00"}}, {"cve_id": "CVE-2024-22177", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.192637+00:00"}}, {"cve_id": "CVE-2024-22180", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.193638+00:00"}}, {"cve_id": "CVE-2024-23808", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.457797+00:00"}}, {"cve_id": "CVE-2024-24581", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.520343+00:00"}}, {"cve_id": "CVE-2024-27217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:56.907101+00:00"}}, {"cve_id": "CVE-2024-28044", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.031788+00:00"}}, {"cve_id": "CVE-2024-28226", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.055789+00:00"}}, {"cve_id": "CVE-2024-28951", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.125331+00:00"}}, {"cve_id": "CVE-2024-29074", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.148272+00:00"}}, {"cve_id": "CVE-2024-29086", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.149346+00:00"}}, {"cve_id": "CVE-2024-31071", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.530234+00:00"}}, {"cve_id": "CVE-2024-31078", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:57.530234+00:00"}}, {"cve_id": "CVE-2024-36243", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.293889+00:00"}}, {"cve_id": "CVE-2024-36260", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.298889+00:00"}}, {"cve_id": "CVE-2024-36278", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.300889+00:00"}}, {"cve_id": "CVE-2024-37030", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.406708+00:00"}}, {"cve_id": "CVE-2024-37077", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.416644+00:00"}}, {"cve_id": "CVE-2024-37185", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.433645+00:00"}}, {"cve_id": "CVE-2024-38382", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.648743+00:00"}}, {"cve_id": "CVE-2024-38386", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.648743+00:00"}}, {"cve_id": "CVE-2024-39612", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.874840+00:00"}}, {"cve_id": "CVE-2024-39775", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.897379+00:00"}}, {"cve_id": "CVE-2024-39806", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.902380+00:00"}}, {"cve_id": "CVE-2024-39816", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.904380+00:00"}}, {"cve_id": "CVE-2024-39831", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:58.906383+00:00"}}, {"cve_id": "CVE-2024-3757", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.042932+00:00"}}, {"cve_id": "CVE-2024-3758", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.042932+00:00"}}, {"cve_id": "CVE-2024-3759", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.043932+00:00"}}, {"cve_id": "CVE-2024-41157", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.200014+00:00"}}, {"cve_id": "CVE-2024-41160", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.200014+00:00"}}, {"cve_id": "CVE-2024-43696", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.549226+00:00"}}, {"cve_id": "CVE-2024-43697", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.549226+00:00"}}, {"cve_id": "CVE-2024-45070", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.710469+00:00"}}, {"cve_id": "CVE-2024-45382", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.756471+00:00"}}, {"cve_id": "CVE-2024-47137", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.966226+00:00"}}, {"cve_id": "CVE-2024-47398", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.995741+00:00"}}, {"cve_id": "CVE-2024-47402", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.995741+00:00"}}, {"cve_id": "CVE-2024-47404", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:47:59.995741+00:00"}}, {"cve_id": "CVE-2024-47797", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:00.064268+00:00"}}, {"cve_id": "CVE-2024-54030", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:01.026238+00:00"}}, {"cve_id": "CVE-2024-9978", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.225657+00:00"}}, {"cve_id": "CVE-2025-0302", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.271598+00:00"}}, {"cve_id": "CVE-2025-0303", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.271598+00:00"}}, {"cve_id": "CVE-2025-0304", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.271598+00:00"}}, {"cve_id": "CVE-2025-0587", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.306145+00:00"}}, {"cve_id": "CVE-2025-12736", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:02.712978+00:00"}}, {"cve_id": "CVE-2025-20011", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.221814+00:00"}}, {"cve_id": "CVE-2025-20021", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.223814+00:00"}}, {"cve_id": "CVE-2025-20024", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.223814+00:00"}}, {"cve_id": "CVE-2025-20042", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.226815+00:00"}}, {"cve_id": "CVE-2025-20063", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.229816+00:00"}}, {"cve_id": "CVE-2025-20081", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.231815+00:00"}}, {"cve_id": "CVE-2025-20091", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.233815+00:00"}}, {"cve_id": "CVE-2025-20102", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:03.234815+00:00"}}, {"cve_id": "CVE-2025-20626", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.883917+00:00"}}, {"cve_id": "CVE-2025-21082", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.942428+00:00"}}, {"cve_id": "CVE-2025-21084", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.942428+00:00"}}, {"cve_id": "CVE-2025-21089", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.943429+00:00"}}, {"cve_id": "CVE-2025-21097", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.944429+00:00"}}, {"cve_id": "CVE-2025-21098", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:04.944429+00:00"}}, {"cve_id": "CVE-2025-22443", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.267211+00:00"}}, {"cve_id": "CVE-2025-22452", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.268211+00:00"}}, {"cve_id": "CVE-2025-22835", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.320756+00:00"}}, {"cve_id": "CVE-2025-22837", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.320756+00:00"}}, {"cve_id": "CVE-2025-22841", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.320756+00:00"}}, {"cve_id": "CVE-2025-22842", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.320756+00:00"}}, {"cve_id": "CVE-2025-22847", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.321757+00:00"}}, {"cve_id": "CVE-2025-22851", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.322757+00:00"}}, {"cve_id": "CVE-2025-22886", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.325758+00:00"}}, {"cve_id": "CVE-2025-22897", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.326757+00:00"}}, {"cve_id": "CVE-2025-23234", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.363838+00:00"}}, {"cve_id": "CVE-2025-23235", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.363838+00:00"}}, {"cve_id": "CVE-2025-23240", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.364820+00:00"}}, {"cve_id": "CVE-2025-23409", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.396551+00:00"}}, {"cve_id": "CVE-2025-23414", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.397555+00:00"}}, {"cve_id": "CVE-2025-23418", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.397555+00:00"}}, {"cve_id": "CVE-2025-23420", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.397555+00:00"}}, {"cve_id": "CVE-2025-24298", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.534119+00:00"}}, {"cve_id": "CVE-2025-24301", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.534119+00:00"}}, {"cve_id": "CVE-2025-24304", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.535116+00:00"}}, {"cve_id": "CVE-2025-24309", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.536110+00:00"}}, {"cve_id": "CVE-2025-24493", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.561118+00:00"}}, {"cve_id": "CVE-2025-24844", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.606659+00:00"}}, {"cve_id": "CVE-2025-24925", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.617659+00:00"}}, {"cve_id": "CVE-2025-25052", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.636986+00:00"}}, {"cve_id": "CVE-2025-25057", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.637979+00:00"}}, {"cve_id": "CVE-2025-25212", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.657982+00:00"}}, {"cve_id": "CVE-2025-25217", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.658988+00:00"}}, {"cve_id": "CVE-2025-25218", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.658988+00:00"}}, {"cve_id": "CVE-2025-25277", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.667980+00:00"}}, {"cve_id": "CVE-2025-25278", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.668980+00:00"}}, {"cve_id": "CVE-2025-26474", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.733515+00:00"}}, {"cve_id": "CVE-2025-26690", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.783521+00:00"}}, {"cve_id": "CVE-2025-26691", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.783521+00:00"}}, {"cve_id": "CVE-2025-26693", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.783521+00:00"}}, {"cve_id": "CVE-2025-27128", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.854033+00:00"}}, {"cve_id": "CVE-2025-27131", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.854033+00:00"}}, {"cve_id": "CVE-2025-27132", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.855034+00:00"}}, {"cve_id": "CVE-2025-27241", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.869035+00:00"}}, {"cve_id": "CVE-2025-27242", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.869035+00:00"}}, {"cve_id": "CVE-2025-27247", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.870034+00:00"}}, {"cve_id": "CVE-2025-27248", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.870034+00:00"}}, {"cve_id": "CVE-2025-27534", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.913549+00:00"}}, {"cve_id": "CVE-2025-27536", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.913549+00:00"}}, {"cve_id": "CVE-2025-27562", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.916549+00:00"}}, {"cve_id": "CVE-2025-27563", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.916549+00:00"}}, {"cve_id": "CVE-2025-27577", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:05.917550+00:00"}}, {"cve_id": "CVE-2025-41432", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:07.368314+00:00"}}, {"cve_id": "CVE-2025-52458", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:08.329032+00:00"}}, {"cve_id": "CVE-2025-6969", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:10.136311+00:00"}}, {"cve_id": "CVE-2026-0639", "platform_entries": [], "clean_platform_entries": [{"sourceID": "scy@openharmony.io", "source_name": "OpenHarmony", "cleanPlatformCount": 1}], "cve_metadata": {"total_platform_entries": 1, "entries_with_concerns": 0, "concern_type_counts": [], "processing_timestamp": "2026-04-16T14:48:10.695324+00:00"}}]};
 </script>
     
     <script>
         let dashboardData = null;
-        let searchDebounceTimeout = null;
         
         // Documentation toggle functionality
         function toggleDocumentation() {
@@ -189,7 +195,7 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
             'invalidCharacters': 'Invalid Character Detection',
             'versionGranularity': 'Version Granularity Detection',
             'overlappingRanges': 'Overlapping Ranges',
-            'allVersionsPatterns': 'All Versions Patterns',
+            'allVersionsPatterns': 'All Versions Pattern Detection',
             'bloatTextDetection': 'Bloat Text Detection'
         };
 
@@ -1047,7 +1053,7 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
                 'invalidCharacters': { label: '🟣 Invalid Characters', color: '#6f42c1' },
                 'versionGranularity': { label: '🟣 Version Granularity', color: '#6f42c1' },
                 'overlappingRanges': { label: '🟣 Overlapping Ranges', color: '#6f42c1' },
-                'allVersionsPatterns': { label: '🟣 All Versions Patterns', color: '#6f42c1' },
+                'allVersionsPatterns': { label: '🟣 All Versions Pattern Detection', color: '#6f42c1' },
                 'bloatTextDetection': { label: '🟣 Bloat Text Detection', color: '#6f42c1' }
             };
             
@@ -1628,9 +1634,14 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
             const totalCVEs = metadata.total_cves_processed;
             const totalEntries = metadata.total_platform_entries;
             const entriesWithConcerns = metadata.entries_with_concerns;
+            const entriesWithoutConcerns = totalEntries - entriesWithConcerns;
             const totalConcernTypes = metadata.concern_type_counts ? metadata.concern_type_counts.length : 0;
             const totalConcerns = metadata.concern_type_counts ? 
                 metadata.concern_type_counts.reduce((sum, item) => sum + item.count, 0) : 0;
+            
+            // Count CVEs with/without concerns
+            const cvesWithConcerns = cveData.filter(cve => cve.platform_entries && cve.platform_entries.length > 0).length;
+            const cvesWithoutConcerns = totalCVEs - cvesWithConcerns;
             
             // Count unique sources
             const uniqueSources = new Set();
@@ -1640,33 +1651,221 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
                 });
             });
             
+            // Build combined concern breakdowns across all sources for subcategory analysis
+            const combinedConcernDetails = {};
+            cveData.forEach(cve => {
+                if (cve.platform_entries) {
+                    cve.platform_entries.forEach(entry => {
+                        if (entry.concerns_detail && entry.concerns_detail.length > 0) {
+                            entry.concerns_detail.forEach(detailGroup => {
+                                const concernType = detailGroup.concern_type;
+                                const concerns = detailGroup.concerns || [];
+                                if (!combinedConcernDetails[concernType]) {
+                                    combinedConcernDetails[concernType] = [];
+                                }
+                                combinedConcernDetails[concernType].push(...concerns);
+                            });
+                        }
+                    });
+                }
+            });
+            const categorizedOverviewBreakdowns = {};
+            Object.entries(combinedConcernDetails).forEach(([concernType, concerns]) => {
+                categorizedOverviewBreakdowns[concernType] = categorizeConcernsByType(concernType, concerns);
+            });
+
+            // Build Detection Groups list from metadata concern_type_counts
+            const allConcernTypeCounts = metadata.concern_type_counts || [];
+            const sortedConcernTypes = allConcernTypeCounts
+                .slice()
+                .sort((a, b) => b.count - a.count);
+            const detectionGroupsHTML = sortedConcernTypes.length > 0
+                ? sortedConcernTypes.map(item => {
+                    const displayName = concernTypeNames[item.concern_type] || item.concern_type;
+                    const pct = totalConcerns > 0 ? ((item.count / totalConcerns) * 100).toFixed(1) : '0.0';
+                    const subcategorySummary = categorizedOverviewBreakdowns[item.concern_type]
+                        ? generateSubcategorySummary(item.concern_type, categorizedOverviewBreakdowns[item.concern_type])
+                        : '';
+                    return `
+                        <div class="top-concern">
+                            <div class="concern-header">
+                                <span class="concern-title">${displayName}</span>
+                                <span class="concern-count-badge">${item.count} (${pct}%)</span>
+                            </div>
+                            ${subcategorySummary ? `
+                                <div class="concern-breakdown">
+                                    <span class="breakdown-text">${subcategorySummary}</span>
+                                </div>
+                            ` : ''}
+                        </div>`;
+                }).join('')
+                : '<div class="top-concern no-concerns-detected">No concerns detected</div>';
+            
             const statsSection = document.getElementById('stats-section');
             statsSection.innerHTML = `
-                <div id="os_card_01" class="stat-card purple">
-                    <div id="os_badge_01" class="stat-number">${totalCVEs}</div>
-                    <div class="stat-label">CVE Records</div>
+                <div class="source-stats" style="grid-column: 1 / -1; margin-bottom: 0;">
+                    <div class="source-stat">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <strong class="stat-badge stat-total">${totalCVEs}</strong> CVE records
+                                <span class="stat-detail">
+                                    <strong class="stat-badge stat-concern">${cvesWithConcerns}</strong> with concerns detected
+                                    <br />
+                                    <strong class="stat-badge stat-clean">${cvesWithoutConcerns}</strong> with no concerns
+                                </span>
+                            </div>
+                            <div class="stat-chart-container">
+                                <canvas id="overview-cve-chart" class="stat-pie-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="source-stat">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <strong class="stat-badge stat-total">${totalEntries}</strong> platform entries
+                                <span class="stat-detail">
+                                    <strong class="stat-badge stat-concern">${entriesWithConcerns}</strong> with concerns detected
+                                    <br />
+                                    <strong class="stat-badge stat-clean">${entriesWithoutConcerns}</strong> with no concerns
+                                </span>
+                            </div>
+                            <div class="stat-chart-container">
+                                <canvas id="overview-platform-chart" class="stat-pie-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="source-stat">
+                        <div class="stat-content">
+                            <div class="stat-text">
+                                <strong class="stat-badge stat-concern">${totalConcerns}</strong> total concerns
+                                <span class="stat-detail">Concern types breakdown ➔</span>
+                            </div>
+                            <div class="stat-chart-container">
+                                <canvas id="overview-concerns-chart" class="stat-pie-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div id="os_card_02" class="stat-card grey">
-                    <div id="os_badge_02" class="stat-number">${totalEntries}</div>
-                    <div class="stat-label">Platform Entries</div>
-                </div>
-                <div id="os_card_03" class="stat-card purple">
-                    <div id="os_badge_03" class="stat-number">${totalConcerns}</div>
-                    <div class="stat-label">Concerns</div>
-                </div>
-                <div id="os_card_04" class="stat-card grey">
-                    <div id="os_badge_04" class="stat-number">${uniqueSources.size}</div>
-                    <div class="stat-label">Unique Sources</div>
-                </div>
-                <div id="os_card_05" class="stat-card purple">
-                    <div id="os_badge_05" class="stat-number">${entriesWithConcerns}</div>
-                    <div class="stat-label">Entries with Concerns</div>
-                </div>
-                <div id="os_card_06" class="stat-card grey">
-                    <div id="os_badge_06" class="stat-number">${totalConcernTypes}</div>
-                    <div class="stat-label">Concern Types</div>
-                </div>
+                <details style="grid-column: 1 / -1; margin-top: 0;">
+                    <summary style="cursor: pointer; font-weight: 600; padding: 6px 0;">Detailed Concern Types Breakdown</summary>
+                    <div class="top-concerns" style="margin-top: 8px;">
+                        ${detectionGroupsHTML}
+                    </div>
+                </details>
             `;
+            
+            // Create overview distribution charts
+            createOverviewCharts(cvesWithConcerns, cvesWithoutConcerns, entriesWithConcerns, entriesWithoutConcerns, metadata.concern_type_counts || []);
+        }
+        
+        function createOverviewCharts(cvesWithConcerns, cvesWithoutConcerns, entriesWithConcerns, entriesWithoutConcerns, concernTypeCounts) {
+            const concernColors = [
+                '#6B21A8', '#7C3AED', '#9333EA', '#A855F7', '#B794F6',
+                '#C4B5FD', '#D6BCFA', '#E9D8FD', '#F5F0FF', '#FAF5FF'
+            ];
+            const concernBorderColors = [
+                '#3B0764', '#4C1D95', '#5B21B6', '#6B21A8', '#7C3AED',
+                '#8B5CF6', '#9F7AEA', '#A78BFA', '#B794F6', '#C4B5FD'
+            ];
+            const cleanColor = '#9AE6B4';
+            const cleanBorderColor = '#2F855A';
+            const concernColor = '#B794F6';
+            const concernBorderColor = '#6B46C1';
+            
+            Chart.Tooltip.positioners.center = function(elements) {
+                if (!elements.length) return false;
+                const {chartArea: {left, top, right, bottom}} = this.chart;
+                return { x: (left + right) / 2, y: (top + bottom) / 2 };
+            };
+            
+            const sharedOptions = (allTotal) => ({
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        position: 'center',
+                        displayColors: false,
+                        titleFont: { size: 0 },
+                        bodyFont: { size: 11, weight: '600' },
+                        padding: 4,
+                        bodyAlign: 'center',
+                        callbacks: {
+                            title: () => '',
+                            label: function(context) {
+                                const percentage = ((context.parsed / allTotal) * 100).toFixed(1);
+                                const words = context.label.split(' ');
+                                return [...words, `${context.parsed} (${percentage}%)`];
+                            }
+                        }
+                    }
+                },
+                cutout: '50%'
+            });
+            
+            // CVE distribution chart
+            const cveCanvas = document.getElementById('overview-cve-chart');
+            if (cveCanvas) {
+                new Chart(cveCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Concerns Detected', 'No Concerns'],
+                        datasets: [{
+                            data: [cvesWithConcerns, cvesWithoutConcerns],
+                            backgroundColor: [concernColor, cleanColor],
+                            borderColor: [concernBorderColor, cleanBorderColor],
+                            borderWidth: 3, hoverOffset: 18, hoverBorderWidth: 4
+                        }]
+                    },
+                    options: sharedOptions(cvesWithConcerns + cvesWithoutConcerns)
+                });
+            }
+            
+            // Platform entries distribution chart
+            const platformCanvas = document.getElementById('overview-platform-chart');
+            if (platformCanvas) {
+                new Chart(platformCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Concerns Detected', 'No Concerns'],
+                        datasets: [{
+                            data: [entriesWithConcerns, entriesWithoutConcerns],
+                            backgroundColor: [concernColor, cleanColor],
+                            borderColor: [concernBorderColor, cleanBorderColor],
+                            borderWidth: 3, hoverOffset: 18, hoverBorderWidth: 4
+                        }]
+                    },
+                    options: sharedOptions(entriesWithConcerns + entriesWithoutConcerns)
+                });
+            }
+            
+            // Concern types breakdown chart
+            const concernsCanvas = document.getElementById('overview-concerns-chart');
+            if (concernsCanvas && concernTypeCounts.length > 0) {
+                const topTypes = concernTypeCounts
+                    .slice()
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 10)
+                    .map(item => ({ label: concernTypeNames[item.concern_type] || item.concern_type, count: item.count }));
+                const totalAll = concernTypeCounts.reduce((s, i) => s + i.count, 0);
+                
+                new Chart(concernsCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: topTypes.map(t => t.label),
+                        datasets: [{
+                            data: topTypes.map(t => t.count),
+                            backgroundColor: concernColors.slice(0, topTypes.length),
+                            borderColor: concernBorderColors.slice(0, topTypes.length),
+                            borderWidth: 3, hoverOffset: 18, hoverBorderWidth: 4
+                        }]
+                    },
+                    options: {
+                        ...sharedOptions(totalAll),
+                        cutout: '40%'
+                    }
+                });
+            }
         }
         
         /**
@@ -1857,114 +2056,17 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
                 return;
             }
             
+            // Update the section title with the primary source name
+            const sectionTitle = document.getElementById('sa_sourceName_01');
+            if (sectionTitle) {
+                sectionTitle.textContent = sortedSources[0][1].source_name;
+            }
+            
             const sourcesHTML = sortedSources.map(([sourceId, data], sourceIndex) => {
-                const topConcerns = Object.entries(data.concern_breakdown)
-                    .filter(([type, count]) => count > 0)
-                    .sort((a, b) => b[1] - a[1])
-                    .slice(0, 5);
-                
-                // Calculate total concerns for percentage calculation
-                const totalConcerns = Object.values(data.concern_breakdown).reduce((sum, count) => sum + count, 0);
-                
-                // Analyze concern breakdowns for subcategory information
-                const concernBreakdowns = analyzeConcernBreakdown(data);
-                
-                const cardId = `sa_card_${String(sourceIndex + 1).padStart(2, '0')}`;
-                const titleId = `sa_title_${String(sourceIndex + 1).padStart(2, '0')}`;
-                const contentId = `sa_content_${String(sourceIndex + 1).padStart(2, '0')}`;
-                const listId = `sa_list_${String(sourceIndex + 1).padStart(2, '0')}`;
                 const detailsId = `sa_details_${String(sourceIndex + 1).padStart(2, '0')}`;
                 const entriesListId = `sa_list_${String(sourceIndex + 1).padStart(2, '0')}_entries`;
                 
-                // Simplified badge IDs with semantic CSS classes for styling
-                const badge1Id = `sa_badge_${String(sourceIndex + 1).padStart(2, '0')}_01`; // Total concerns
-                const badge2Id = `sa_badge_${String(sourceIndex + 1).padStart(2, '0')}_02`; // CVE records
-                const badge3Id = `sa_badge_${String(sourceIndex + 1).padStart(2, '0')}_03`; // Platform entries
-                
-
-                
                 return `
-                    <div id="${cardId}" class="source-item" data-source-index="${sourceIndex}">
-                        <h4 id="${titleId}">${data.source_name}</h4>
-                        <div id="${contentId}" class="source-stats">
-                            <div class="source-stat">
-                                <div class="stat-content">
-                                    <div class="stat-text">
-                                        <strong id="${badge2Id}" class="stat-badge stat-total">${data.cve_records.size}</strong> CVE records
-                                        <span class="stat-detail">
-                                            <strong class="stat-badge stat-concern">${data.cve_records_with_concerns.size}</strong> with concerns detected
-                                            <br />
-                                            <strong class="stat-badge stat-clean">${data.cve_records_without_concerns.size}</strong> with no concerns
-                                        </span>
-                                    </div>
-                                    <div class="stat-chart-container">
-                                        <canvas id="cve-chart-${sourceIndex}" class="stat-pie-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="source-stat">
-                                <div class="stat-content">
-                                    <div class="stat-text">
-                                        <strong id="${badge3Id}" class="stat-badge stat-total">${data.total_platform_entries}</strong> platform entries
-                                        <span class="stat-detail">
-                                            <strong class="stat-badge stat-concern">${data.entries.length}</strong> with concerns detected
-                                            <br />
-                                            <strong class="stat-badge stat-clean">${data.clean_platform_entries}</strong> with no concerns
-                                        </span>
-                                    </div>
-                                    <div class="stat-chart-container">
-                                        <canvas id="platform-chart-${sourceIndex}" class="stat-pie-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="source-stat">
-                                <div class="stat-content">
-                                    <div class="stat-text">
-                                        <strong id="${badge1Id}" class="stat-badge stat-concern">${data.total_concerns}</strong> total concerns
-                                        <span class="stat-detail">Concern types breakdown ➔</span>
-                                    </div>
-                                    <div class="stat-chart-container">
-                                        <canvas id="concerns-chart-${sourceIndex}" class="stat-pie-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div id="${listId}" class="top-concerns">
-                            <strong>Detection Groups:</strong>
-                            ${topConcerns.length > 0 ? 
-                                topConcerns.map(([type, count], concernIndex) => {
-                                    const itemId = `sa_item_${String(sourceIndex + 1).padStart(2, '0')}_${String(concernIndex + 1).padStart(2, '0')}`;
-                                    
-                                    // Calculate percentage of ALL concerns (not just top 5)
-                                    const percentage = totalConcerns > 0 ? ((count / totalConcerns) * 100).toFixed(1) : '0.0';
-                                    
-                                    // Get the concern type key from display name
-                                    const concernTypeKey = Object.keys(concernTypeNames).find(key => 
-                                        concernTypeNames[key] === type
-                                    ) || type.toLowerCase().replace(/\s+/g, '');
-                                    
-                                    // Get subcategory breakdown
-                                    const subcategorySummary = concernBreakdowns[concernTypeKey] 
-                                        ? generateSubcategorySummary(concernTypeKey, concernBreakdowns[concernTypeKey])
-                                        : '';
-                                    
-                                    return `
-                                        <div id="${itemId}" class="top-concern">
-                                            <div class="concern-header">
-                                                <span class="concern-title">${type}</span>
-                                                <span class="concern-count-badge">${count} (${percentage}%)</span>
-                                            </div>
-                                            ${subcategorySummary ? `
-                                                <div class="concern-breakdown">
-                                                    <span class="breakdown-text">${subcategorySummary}</span>
-                                                </div>
-                                            ` : ''}
-                                        </div>
-                                    `;
-                                }).join('') :
-                                '<div class="top-concern no-concerns-detected">No concerns detected</div>'
-                            }
-                        </div>
                         <details id="${detailsId}">
                             ${(() => {
                                 // Group entries by CVE ID to count unique CVEs
@@ -1994,6 +2096,10 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
                                         const totalConcerns = cveEntries.reduce((sum, entry) => sum + entry.concerns, 0);
                                         const cardId = `cve_card_${String(sourceIndex + 1).padStart(2, '0')}_${cveId.replace(/[^a-zA-Z0-9]/g, '_')}`;
                                         
+                                        // Extract CVE year for year filter
+                                        const cveYearMatch = cveId.match(/CVE-(\d{4})-/);
+                                        const cveYear = cveYearMatch ? cveYearMatch[1] : 'Unknown';
+
                                         // Aggregate concern types across all entries for this CVE
                                         const concernTypeCounts = {};
                                         cveEntries.forEach(entry => {
@@ -2023,9 +2129,10 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
 
                                         const nvdUrl = `https://nvd.nist.gov/vuln/detail/${cveId}`;
                                         const cveOrgUrl = `https://www.cve.org/CVERecord?id=${cveId}`;
+                                        const concernTypeKeys = concernTypeEntries.map(([type]) => type).join(' ');
                                         
                                         return `
-                                            <div class="cve-card" id="${cardId}">
+                                            <div class="cve-card" id="${cardId}" data-year="${cveYear}" data-concern-types="${concernTypeKeys}">
                                                 <div class="cve-card-left-content">
                                                     <div class="cve-card-header">
                                                         <span class="cve-id">${cveId}</span>
@@ -2082,7 +2189,6 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
                                 })()}
                             </div>
                         </details>
-                    </div>
                 `;
             }).join('');
             
@@ -2091,246 +2197,14 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
             // Apply dynamic sizing to CVE cards based on content
             applyCveCardDynamicSizing();
             
-            // Create charts for each source
-            createSourceCharts(sortedSources);
-            
             // Initialize search functionality
-            initializeSimpleSearch();
+            populateSDCFilters();
+            initializeSDCFilters();
             
             // Re-apply dynamic sizing after any layout changes from charts
             setTimeout(() => {
                 applyCveCardDynamicSizing();
             }, 100);
-        }
-        
-        function createSourceCharts(sortedSources) {
-            // Define sage green and royal purple color palettes with lighter fills and deeper borders
-            const concernColors = [
-                '#9F7AEA', '#B794F6', '#D6BCFA', '#E9D8FD', '#F7FAFC',  // Royal purple gradient (lighter fills)
-                '#68D391', '#9AE6B4', '#C6F6D5', '#F0FFF4', '#F7FAFC'   // Sage green gradient (lighter fills)
-            ];
-            
-            const concernBorderColors = [
-                '#553C9A', '#6B46C1', '#7C3AED', '#8B5CF6', '#9F7AEA',  // Deeper royal purple borders
-                '#276749', '#2F855A', '#38A169', '#48BB78', '#68D391'   // Deeper sage green borders
-            ];
-            
-            const cleanColor = '#9AE6B4';      // Light sage green for "No Concerns" entries
-            const cleanBorderColor = '#2F855A'; // Deep sage green border
-            const concernColor = '#B794F6';    // Light royal purple for "Concerns Detected" entries
-            const concernBorderColor = '#6B46C1'; // Deep royal purple border
-            
-            // Custom tooltip positioner to center tooltips
-            Chart.Tooltip.positioners.center = function(elements, eventPosition) {
-                if (!elements.length) {
-                    return false;
-                }
-                
-                // Get the chart area
-                const chart = this.chart;
-                const {chartArea: {left, top, right, bottom}} = chart;
-                
-                // Return center position of chart area
-                return {
-                    x: (left + right) / 2,
-                    y: (top + bottom) / 2
-                };
-            };
-            
-            sortedSources.forEach(([sourceId, data], sourceIndex) => {
-                // 1. CVE Distribution Chart
-                const cveCanvas = document.getElementById(`cve-chart-${sourceIndex}`);
-                if (cveCanvas) {
-                    new Chart(cveCanvas, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['Concerns Detected', 'No Concerns'],
-                            datasets: [{
-                                data: [data.cve_records_with_concerns.size, data.cve_records_without_concerns.size],
-                                backgroundColor: [concernColor, cleanColor],
-                                borderColor: [concernBorderColor, cleanBorderColor],
-                                borderWidth: 3,
-                                hoverOffset: 18,
-                                hoverBorderWidth: 4
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    position: 'center', // Pin tooltip to center of chart
-                                    displayColors: false,
-                                    titleFont: { size: 0 }, // Hide title completely
-                                    bodyFont: { size: 11, weight: '600' }, // Smaller, centered font
-                                    padding: 4, // Reduced padding
-                                    bodyAlign: 'center', // Center the text within tooltip
-                                    callbacks: {
-                                        title: function() {
-                                            return ''; // No title
-                                        },
-                                        label: function(context) {
-                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                            const percentage = ((context.parsed / total) * 100).toFixed(1);
-                                            const count = context.parsed;
-                                            // Split multi-word labels into separate lines
-                                            const labelWords = context.label.split(' ');
-                                            const labelLines = labelWords.length > 1 ? labelWords : [context.label];
-                                            return [...labelLines, `${count} (${percentage}%)`];
-                                        }
-                                    }
-                                }
-                            },
-                            cutout: '50%' // Increased thickness from 60% to 50%
-                        }
-                    });
-                }
-                
-                // 2. Platform Entries Chart
-                const platformCanvas = document.getElementById(`platform-chart-${sourceIndex}`);
-                if (platformCanvas) {
-                    new Chart(platformCanvas, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['Concerns Detected', 'No Concerns'],
-                            datasets: [{
-                                data: [data.entries.length, data.clean_platform_entries],
-                                backgroundColor: [concernColor, cleanColor],
-                                borderColor: [concernBorderColor, cleanBorderColor],
-                                borderWidth: 3,
-                                hoverOffset: 18,
-                                hoverBorderWidth: 4
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    position: 'center', // Pin tooltip to center of chart
-                                    displayColors: false,
-                                    titleFont: { size: 0 }, // Hide title completely
-                                    bodyFont: { size: 11, weight: '600' }, // Smaller, centered font
-                                    padding: 4, // Reduced padding
-                                    bodyAlign: 'center', // Center the text within tooltip
-                                    callbacks: {
-                                        title: function() {
-                                            return ''; // No title
-                                        },
-                                        label: function(context) {
-                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                            const percentage = ((context.parsed / total) * 100).toFixed(1);
-                                            const count = context.parsed;
-                                            // Split multi-word labels into separate lines
-                                            const labelWords = context.label.split(' ');
-                                            const labelLines = labelWords.length > 1 ? labelWords : [context.label];
-                                            return [...labelLines, `${count} (${percentage}%)`];
-                                        }
-                                    }
-                                }
-                            },
-                            cutout: '50%' // Increased thickness from 60% to 50%
-                        }
-                    });
-                }
-                
-                // 3. Concern Types Breakdown Chart
-                const concernsCanvas = document.getElementById(`concerns-chart-${sourceIndex}`);
-                if (concernsCanvas && data.total_concerns > 0) {
-                    const topConcerns = Object.entries(data.concern_breakdown)
-                        .sort((a, b) => b[1] - a[1])
-                        .slice(0, 5); // Top 5 concerns
-                    
-                    if (topConcerns.length > 0) {
-                        new Chart(concernsCanvas, {
-                            type: 'doughnut',
-                            data: {
-                                labels: topConcerns.map(([type, count]) => type),
-                                datasets: [{
-                                    data: topConcerns.map(([type, count]) => count),
-                                    backgroundColor: concernColors.slice(0, topConcerns.length),
-                                    borderColor: concernBorderColors.slice(0, topConcerns.length),
-                                    borderWidth: 3,
-                                    hoverOffset: 18,
-                                    hoverBorderWidth: 4
-                                }]
-                            },
-                            options: {
-                                responsive: true,
-                                maintainAspectRatio: false,
-                                plugins: {
-                                    legend: { display: false },
-                                    tooltip: {
-                                        position: 'center', // Pin tooltip to center of chart
-                                        displayColors: false,
-                                        titleFont: { size: 0 }, // Hide title completely
-                                        bodyFont: { size: 11, weight: '600' }, // Smaller, centered font
-                                        padding: 4, // Reduced padding
-                                        bodyAlign: 'center', // Center the text within tooltip
-                                        callbacks: {
-                                            title: function() {
-                                                return ''; // No title
-                                            },
-                                            label: function(context) {
-                                                // Use total of ALL concerns, not just the slice shown in chart
-                                                const allConcernsTotal = Object.values(data.concern_breakdown).reduce((sum, count) => sum + count, 0);
-                                                const percentage = ((context.parsed / allConcernsTotal) * 100).toFixed(1);
-                                                const count = context.parsed;
-                                                // Split multi-word labels into separate lines
-                                                const labelWords = context.label.split(' ');
-                                                const labelLines = labelWords.length > 1 ? labelWords : [context.label];
-                                                return [...labelLines, `${count} (${percentage}%)`];
-                                            }
-                                        }
-                                    }
-                                },
-                                cutout: '40%' // Increased thickness from 50% to 40%
-                            }
-                        });
-                    }
-                } else if (concernsCanvas) {
-                    // Show "No Concerns" chart
-                    new Chart(concernsCanvas, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['No Concerns'],
-                            datasets: [{
-                                data: [1],
-                                backgroundColor: [cleanColor],
-                                borderColor: [cleanBorderColor],
-                                borderWidth: 3,
-                                hoverOffset: 18,
-                                hoverBorderWidth: 4
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    position: 'center', // Pin tooltip to center of chart
-                                    displayColors: false,
-                                    titleFont: { size: 0 }, // Hide title completely
-                                    bodyFont: { size: 11 },
-                                    padding: 4, // Reduced from 8 to minimize tooltip padding
-                                    callbacks: {
-                                        title: function() {
-                                            return ''; // No title
-                                        },
-                                        label: function() {
-                                            return 'No Concerns:\n100%';
-                                        }
-                                    }
-                                }
-                            },
-                            cutout: '50%' // Increased thickness from 60% to 50%
-                        }
-                    });
-                }
-            });
         }
         
         function showError(message) {
@@ -2342,217 +2216,274 @@ const injectedDashboardData = {"metadata": {"source_id": "scy@openharmony.io", "
             // Could add a simple toast notification here if needed
         }
 
-        function initializeSimpleSearch() {
+        // ========== SDC YEAR FILTER ==========
+
+        const SDCYearFilter = {
+            availableYears: [],
+            activeYears: new Set(),
+
+            isFilteringActive() {
+                return this.availableYears.length > 0 &&
+                       this.activeYears.size < this.availableYears.length;
+            },
+
+            matchesCveCard(card) {
+                if (!this.isFilteringActive()) return true;
+                const year = card.dataset.year || 'Unknown';
+                return this.activeYears.has(year);
+            },
+
+            populate(cards) {
+                const years = new Set();
+                cards.forEach(card => {
+                    years.add(card.dataset.year || 'Unknown');
+                });
+                this.availableYears = [...years].sort((a, b) => {
+                    if (a === 'Unknown') return 1;
+                    if (b === 'Unknown') return -1;
+                    return parseInt(b) - parseInt(a);
+                });
+                this.activeYears = new Set(this.availableYears);
+            },
+
+            reset() {
+                this.availableYears = [];
+                this.activeYears = new Set();
+            }
+        };
+
+        // ========== SDC DETECTION GROUP FILTER ==========
+
+        const SDCDetectionGroupFilter = {
+            availableTypes: [],   // ordered list of concern type keys present in data
+            activeTypes: new Set(),
+
+            isFilteringActive() {
+                return this.availableTypes.length > 0 &&
+                       this.activeTypes.size < this.availableTypes.length;
+            },
+
+            matchesCveCard(card) {
+                if (!this.isFilteringActive()) return true;
+                const types = (card.dataset.concernTypes || '').split(' ').filter(Boolean);
+                return types.some(t => this.activeTypes.has(t));
+            },
+
+            populate(cards) {
+                const present = new Set();
+                cards.forEach(card => {
+                    (card.dataset.concernTypes || '').split(' ').filter(Boolean).forEach(t => present.add(t));
+                });
+                // Preserve the order from concernTypeNames
+                this.availableTypes = Object.keys(concernTypeNames).filter(k => present.has(k));
+                this.activeTypes = new Set(this.availableTypes);
+            },
+
+            reset() {
+                this.availableTypes = [];
+                this.activeTypes = new Set();
+            }
+        };
+
+        // ========== SDC FILTER RENDERING ==========
+
+        function renderSDCYearFilterUI() {
+            const container = document.getElementById('sdcYearPillsContainer');
+            const yearFilterEl = document.getElementById('sdcYearFilter');
+            const keywordFilterEl = document.getElementById('sdcKeywordFilter');
+            if (!container || !yearFilterEl) return;
+
+            if (SDCYearFilter.availableYears.length === 0) {
+                yearFilterEl.style.display = 'none';
+                if (keywordFilterEl) keywordFilterEl.classList.remove('connected');
+                return;
+            }
+
+            container.innerHTML = '';
+            SDCYearFilter.availableYears.forEach(year => {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = `filter-pill ${SDCYearFilter.activeYears.has(year) ? 'active' : 'inactive'}`;
+                pill.textContent = year;
+                pill.dataset.year = year;
+                pill.addEventListener('click', () => toggleSDCYearPill(year));
+                container.appendChild(pill);
+            });
+
+            yearFilterEl.style.display = 'flex';
+            if (keywordFilterEl) keywordFilterEl.classList.add('connected');
+        }
+
+        function renderSDCDetectionGroupFilterUI() {
+            const container = document.getElementById('sdcDetectionGroupPillsContainer');
+            const groupFilterEl = document.getElementById('sdcDetectionGroupFilter');
+            const yearFilterEl = document.getElementById('sdcYearFilter');
+            if (!container || !groupFilterEl) return;
+
+            if (SDCDetectionGroupFilter.availableTypes.length === 0) {
+                groupFilterEl.style.display = 'none';
+                if (yearFilterEl) yearFilterEl.classList.remove('connected');
+                return;
+            }
+
+            container.innerHTML = '';
+            SDCDetectionGroupFilter.availableTypes.forEach(type => {
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = `filter-pill ${SDCDetectionGroupFilter.activeTypes.has(type) ? 'active' : 'inactive'}`;
+                pill.textContent = concernTypeNames[type] || type;
+                pill.dataset.type = type;
+                pill.addEventListener('click', () => toggleSDCDetectionGroupPill(type));
+                container.appendChild(pill);
+            });
+
+            groupFilterEl.style.display = 'flex';
+            if (yearFilterEl) yearFilterEl.classList.add('connected');
+        }
+
+        function toggleSDCYearPill(year) {
+            if (SDCYearFilter.activeYears.has(year)) {
+                SDCYearFilter.activeYears.delete(year);
+            } else {
+                SDCYearFilter.activeYears.add(year);
+            }
+            renderSDCYearFilterUI();
+            applySDCFilters();
+        }
+
+        function toggleSDCDetectionGroupPill(type) {
+            if (SDCDetectionGroupFilter.activeTypes.has(type)) {
+                SDCDetectionGroupFilter.activeTypes.delete(type);
+            } else {
+                SDCDetectionGroupFilter.activeTypes.add(type);
+            }
+            renderSDCDetectionGroupFilterUI();
+            applySDCFilters();
+        }
+
+        // ========== SDC CENTRAL FILTER APPLICATION ==========
+
+        function applySDCFilters() {
             const searchInput = document.getElementById('source-search');
             const searchSummary = document.getElementById('search-results-summary');
-            const searchLoading = document.getElementById('search-loading');
             const totalSourcesSpan = document.getElementById('total-sources');
             const visibleSourcesSpan = document.getElementById('visible-sources');
             const sourcesList = document.getElementById('sources-list');
-            
-            if (!searchInput) return;
-            
-            // Count total sources and set initial UI state
-            const allSourceCards = sourcesList.querySelectorAll('[id^="sa_card_"]');
-            const totalSources = allSourceCards.length;
-            totalSourcesSpan.textContent = totalSources;
-            visibleSourcesSpan.textContent = totalSources;
-            
-            function updateCveSummaries() {
-                // Update all CVE summaries to show visible vs total counts
-                const allSummaries = document.querySelectorAll('[id$="_summary"]');
-                
-                allSummaries.forEach(summary => {
-                    const summaryId = summary.id;
-                    const entriesListId = summaryId.replace('_summary', '');
-                    const cveContainer = document.getElementById(entriesListId);
-                    
-                    if (!cveContainer) return;
-                    
-                    const allCveCards = cveContainer.querySelectorAll('.cve-card');
-                    const visibleCveCards = Array.from(allCveCards).filter(card => 
-                        card.style.display !== 'none'
-                    );
-                    
-                    const totalCount = allCveCards.length;
-                    const visibleCount = visibleCveCards.length;
-                    
-                    // Update summary text based on whether filtering is active
-                    if (visibleCount === totalCount) {
-                        // No filtering active - show total count only
-                        summary.textContent = `View CVE Entries (${totalCount})`;
-                    } else {
-                        // Filtering active - show visible/total
-                        summary.textContent = `View CVE Entries (${visibleCount}/${totalCount})`;
-                    }
-                });
-            }
 
-            function performHierarchicalSearch(searchTerm) {
-                searchLoading.style.display = 'none';
-                
-                if (searchTerm === '') {
-                    // Show all content
-                    allSourceCards.forEach(card => {
-                        card.style.display = '';
-                        // Show all child elements
-                        card.querySelectorAll('[id^="sa_item_"], .cve-card').forEach(child => {
-                            child.style.display = '';
-                        });
-                    });
-                    
-                    visibleSourcesSpan.textContent = totalSources;
-                    searchSummary.style.display = 'none';
-                    
-                    // Update CVE summaries to show total counts
-                    updateCveSummaries();
-                    
-                    // Remove no-results message
-                    const noResults = sourcesList.querySelector('.no-results');
-                    if (noResults) noResults.remove();
+            const searchText = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const textFilterActive = searchText.length > 0;
+            const yearFilterActive = SDCYearFilter.isFilteringActive();
+            const groupFilterActive = SDCDetectionGroupFilter.isFilteringActive();
+            const anyFilterActive = textFilterActive || yearFilterActive || groupFilterActive;
+
+            const allCveCards = sourcesList.querySelectorAll('.cve-card');
+            let visibleCount = 0;
+
+            allCveCards.forEach(card => {
+                // Year filter
+                if (!SDCYearFilter.matchesCveCard(card)) {
+                    card.style.display = 'none';
                     return;
                 }
-                
-                let visibleSourceCount = 0;
-                const searchWords = searchTerm.split(/\s+/).filter(word => word.length > 0);
-                
-                allSourceCards.forEach(card => {
-                    let cardHasMatch = false;
-                    
-                    // Check source name (sa_title_)
-                    const sourceTitle = card.querySelector('[id^="sa_title_"]');
-                    if (sourceTitle && matchesSearch(sourceTitle.textContent, searchWords)) {
-                        cardHasMatch = true;
-                    }
-                    
-                    // Check and filter Top Concerns (Detection Groups)
-                    const topConcernItems = card.querySelectorAll('[id^="sa_item_"]');
-                    topConcernItems.forEach(item => {
-                        let itemHasMatch = false;
-                        
-                        // Check concern-title (Detection Group)
-                        const concernTitle = item.querySelector('.concern-title');
-                        if (concernTitle && matchesSearch(concernTitle.textContent, searchWords)) {
-                            itemHasMatch = true;
-                        }
-                        
-                        // Check breakdown-category (Sub-Type Grouping)
-                        const breakdownCategories = item.querySelectorAll('.breakdown-category');
-                        breakdownCategories.forEach(category => {
-                            if (matchesSearch(category.textContent, searchWords)) {
-                                itemHasMatch = true;
-                            }
-                        });
-                        
-                        if (itemHasMatch) {
-                            item.style.display = '';
-                            cardHasMatch = true;
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
-                    
-                    // Check and filter CVE entries
-                    const cveCards = card.querySelectorAll('.cve-card');
-                    cveCards.forEach(cveCard => {
-                        let cveHasMatch = false;
-                        
-                        // Check CVE ID
-                        const cveIdElement = cveCard.querySelector('.cve-id, [class*="cve-id"]');
-                        if (cveIdElement && matchesSearch(cveIdElement.textContent, searchWords)) {
-                            cveHasMatch = true;
-                        }
-                        
-                        // Check cve-concern-type (Detection Group in CVE context)
-                        const cveConcernTypes = cveCard.querySelectorAll('.cve-concern-type, [class*="concern-type"]');
-                        cveConcernTypes.forEach(type => {
-                            if (matchesSearch(type.textContent, searchWords)) {
-                                cveHasMatch = true;
-                            }
-                        });
-                        
-                        // Check breakdown-category (Sub-Type Grouping within CVE cards)
-                        const cveBreakdownCategories = cveCard.querySelectorAll('.breakdown-category');
-                        cveBreakdownCategories.forEach(category => {
-                            if (matchesSearch(category.textContent, searchWords)) {
-                                cveHasMatch = true;
-                            }
-                        });
-                        
-                        if (cveHasMatch) {
-                            cveCard.style.display = '';
-                            cardHasMatch = true;
-                        } else {
-                            cveCard.style.display = 'none';
-                        }
-                    });
-                    
-                    // Show/hide entire source card based on whether any children matched
-                    if (cardHasMatch) {
-                        card.style.display = '';
-                        visibleSourceCount++;
-                    } else {
+
+                // Detection group filter
+                if (!SDCDetectionGroupFilter.matchesCveCard(card)) {
+                    card.style.display = 'none';
+                    return;
+                }
+
+                // Text filter — check CVE ID, concern types, breakdown categories
+                if (textFilterActive) {
+                    const searchWords = searchText.split(/\s+/).filter(w => w.length > 0);
+                    const matchesWord = (text) => text && searchWords.every(w => text.toLowerCase().includes(w));
+
+                    const cveIdEl = card.querySelector('.cve-id');
+                    const hasCveMatch = cveIdEl && matchesWord(cveIdEl.textContent);
+
+                    const hasConcernTypeMatch = [...card.querySelectorAll('.cve-concern-type')].some(el => matchesWord(el.textContent));
+                    const hasBreakdownMatch = [...card.querySelectorAll('.breakdown-category')].some(el => matchesWord(el.textContent));
+
+                    if (!hasCveMatch && !hasConcernTypeMatch && !hasBreakdownMatch) {
                         card.style.display = 'none';
+                        return;
                     }
-                });
-                
-                // Update UI
-                visibleSourcesSpan.textContent = visibleSourceCount;
-                searchSummary.style.display = 'block';
-                
-                // Update CVE summaries to show filtered counts
-                updateCveSummaries();
-                
-                // Handle no results
-                const existingNoResults = sourcesList.querySelector('.no-results');
-                if (visibleSourceCount === 0 && !existingNoResults) {
-                    const noResultsDiv = document.createElement('div');
-                    noResultsDiv.className = 'no-results';
-                    noResultsDiv.innerHTML = `
-                        <div>No matches found for "${searchTerm}"</div>
-                        <div class="search-suggestions">
-                            Search targets: Source names, Detection Groups, Sub-Types, or CVE IDs
-                        </div>
-                    `;
-                    sourcesList.appendChild(noResultsDiv);
-                } else if (visibleSourceCount > 0 && existingNoResults) {
-                    existingNoResults.remove();
                 }
-            }
-            
-            function matchesSearch(text, searchWords) {
-                if (!text) return false;
-                const lowerText = text.toLowerCase();
-                return searchWords.every(word => lowerText.includes(word));
-            }
-            
-            // Event listeners
-            searchInput.addEventListener('input', function(e) {
-                const searchTerm = e.target.value.toLowerCase().trim();
-                
-                if (searchDebounceTimeout) {
-                    clearTimeout(searchDebounceTimeout);
-                }
-                
-                searchDebounceTimeout = setTimeout(() => {
-                    performHierarchicalSearch(searchTerm);
-                }, 250);
+
+                card.style.display = '';
+                visibleCount++;
             });
-            
-            searchInput.addEventListener('paste', function(e) {
-                setTimeout(() => {
-                    const searchTerm = e.target.value.toLowerCase().trim();
-                    performHierarchicalSearch(searchTerm);
-                }, 10);
+
+            // Update summary counters
+            totalSourcesSpan.textContent = allCveCards.length;
+            visibleSourcesSpan.textContent = visibleCount;
+            searchSummary.style.display = anyFilterActive ? 'block' : 'none';
+
+            // Update details summaries to reflect filtered counts
+            document.querySelectorAll('[id$="_summary"]').forEach(summary => {
+                const entriesListId = summary.id.replace('_summary', '');
+                const cveContainer = document.getElementById(entriesListId);
+                if (!cveContainer) return;
+                const total = cveContainer.querySelectorAll('.cve-card').length;
+                const visible = [...cveContainer.querySelectorAll('.cve-card')].filter(c => c.style.display !== 'none').length;
+                summary.textContent = (visible === total)
+                    ? `View CVE Entries (${total})`
+                    : `View CVE Entries (${visible}/${total})`;
             });
-            
+        }
+
+        // ========== SDC FILTER INITIALIZATION ==========
+
+        function populateSDCFilters() {
+            const sourcesList = document.getElementById('sources-list');
+            if (!sourcesList) return;
+            const allCveCards = [...sourcesList.querySelectorAll('.cve-card')];
+            SDCYearFilter.populate(allCveCards);
+            SDCDetectionGroupFilter.populate(allCveCards);
+            renderSDCYearFilterUI();
+            renderSDCDetectionGroupFilterUI();
+        }
+
+        function initializeSDCFilters() {
+            const searchInput = document.getElementById('source-search');
+            const searchButton = document.getElementById('sdc-search-button');
+            const clearButton = document.getElementById('sdc-clear-filter');
+
+            if (!searchInput) return;
+
+            // Search on Enter
             searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') applySDCFilters();
                 if (e.key === 'Escape') {
                     e.target.value = '';
-                    performHierarchicalSearch('');
+                    applySDCFilters();
                     e.target.blur();
                 }
             });
+
+            // Live search as user types (debounced)
+            let debounceTimer = null;
+            searchInput.addEventListener('input', function() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(applySDCFilters, 250);
+            });
+
+            searchInput.addEventListener('paste', function() {
+                setTimeout(applySDCFilters, 10);
+            });
+
+            if (searchButton) {
+                searchButton.addEventListener('click', applySDCFilters);
+            }
+
+            if (clearButton) {
+                clearButton.addEventListener('click', function() {
+                    searchInput.value = '';
+                    SDCYearFilter.reset();
+                    SDCDetectionGroupFilter.reset();
+                    populateSDCFilters();
+                    applySDCFilters();
+                });
+            }
         }
         
         // ========== PROCESSING OVERLAY FUNCTIONS ==========
